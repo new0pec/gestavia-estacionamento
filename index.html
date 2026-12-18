@@ -32,6 +32,80 @@
     justify-content: space-between;
   }
   header h1 { margin: 0; font-size: 1.4rem; font-weight: 800; }
+  /* ---------- Escala ---------- */
+  .esc-titulo { margin: 4px 4px 12px; font-size: 1.5rem; font-weight: 800; }
+  .esc-login {
+    display: flex; flex-direction: column; gap: 10px;
+    background: #fff; border-radius: 14px; padding: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .esc-login[hidden], #escConteudo[hidden] { display: none; }
+  .esc-login-txt { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+  .esc-entrar {
+    padding: 12px; border: 0; border-radius: 10px; background: #2563eb; color: #fff;
+    font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .esc-entrar:hover { background: #1d4ed8; }
+  .esc-entrar:active { transform: scale(0.98); }
+  .esc-entrar:disabled { opacity: 0.6; cursor: default; }
+  .esc-erro { color: #dc2626; font-size: 14px; font-weight: 600; min-height: 18px; }
+  .esc-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .esc-seta {
+    width: 40px; height: 40px; flex-shrink: 0; border: 0; background: none; border-radius: 50%;
+    color: #2563eb; font-size: 34px; font-weight: 700; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding-bottom: 4px;
+    transition: background 0.2s ease;
+  }
+  .esc-seta:hover:not(:disabled) { background: #e0e7ff; }
+  .esc-seta:disabled { color: #cbd5e1; cursor: default; }
+  .esc-data { text-align: center; font-weight: 800; font-size: 16px; }
+  .esc-hoje {
+    margin-top: 2px; border: 0; background: none; padding: 2px 6px;
+    color: #2563eb; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .esc-hoje[hidden] { display: none; }
+  .esc-resumo {
+    margin-bottom: 10px; padding: 10px 14px; border-radius: 12px;
+    background: #fff; font-size: 14px; line-height: 1.5; color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .esc-resumo:empty { display: none; }
+  .esc-resumo strong { color: #b91c1c; }
+  .esc-tabela-wrap {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border);
+    transition: opacity 0.2s ease;
+  }
+  .esc-tabela-wrap.a-carregar { opacity: 0.45; }
+  .esc-tabela { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .esc-tabela th {
+    background: #e2e8f0; color: #334155; text-align: left;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 12px 10px;
+  }
+  .esc-tabela td { padding: 7px 10px; border-top: 1px solid #e2e8f0; }
+  .esc-tabela tr.alt td { background: #f1f5f9; }
+  .esc-hora { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 800; white-space: nowrap; width: 1%; }
+  .esc-bus-cell { width: 1%; white-space: nowrap; }
+  .esc-bus {
+    display: inline-block; min-width: 40px; padding: 2px 8px; border-radius: 7px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 800;
+    text-align: center; color: #1e293b; background: #e2e8f0;
+    border: 1px solid rgba(0,0,0,0.12);
+  }
+  .esc-chefe { font-weight: 800; }
+  .esc-estrela { color: #eab308; margin-right: 4px; }
+  .esc-tabela tr.esc-eu td,
+  .esc-tabela tr.esc-par td { background: #fca5a5; }
+  .esc-tabela tr.esc-eu .esc-nome,
+  .esc-tabela tr.esc-par .esc-nome { font-weight: 800; color: #450a0a; }
+  .esc-vazio { padding: 24px; text-align: center; color: var(--muted); }
+  .esc-sair {
+    display: block; margin: 16px auto 0; border: 0; background: none;
+    color: #dc2626; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+
   .aviso {
     display: flex; gap: 14px; align-items: flex-start;
     background: #f0f7f6; border: 1px solid #cfe5e2; border-radius: 14px;
@@ -361,14 +435,33 @@
 </div>
 
 <div id="view-escala" class="container tab-view" style="display:none">
-  <div class="topo"><h2>Escala</h2>
-    <div class="aviso">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
-      <div>
-        <p>A escala de serviço está no MyGestavia.</p>
-        <a class="aviso-btn" href="https://motoristas.mygestavia.com" target="_blank" rel="noopener">Abrir MyGestavia</a>
+  <h2 class="esc-titulo">Escala</h2>
+
+  <form class="esc-login" id="escLogin" hidden>
+    <p class="esc-login-txt">Entra com a tua conta MyGestavia para ver a escala.</p>
+    <input class="search-input" id="escEmail" type="email" placeholder="Email" autocomplete="username" required>
+    <input class="search-input" id="escPass" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="esc-entrar" id="escEntrar" type="submit">Entrar</button>
+    <div class="esc-erro" id="escLoginErro"></div>
+  </form>
+
+  <div id="escConteudo" hidden>
+    <div class="esc-nav">
+      <button class="esc-seta" id="escAnterior" aria-label="Dia anterior">&#8249;</button>
+      <div class="esc-data">
+        <div id="escDataTxt"></div>
+        <button class="esc-hoje" id="escHoje" hidden>Voltar a hoje</button>
       </div>
+      <button class="esc-seta" id="escSeguinte" aria-label="Dia seguinte">&#8250;</button>
     </div>
+    <div class="esc-resumo" id="escResumo"></div>
+    <div class="esc-tabela-wrap">
+      <table class="esc-tabela">
+        <thead><tr><th>Horário</th><th>GTV-BUS</th><th>Nome</th></tr></thead>
+        <tbody id="escLinhas"></tbody>
+      </table>
+    </div>
+    <button class="esc-sair" id="escSair">Terminar sessão</button>
   </div>
 </div>
 
@@ -754,7 +847,166 @@ function showTab(id, label) {
   document.getElementById('headerSub').textContent = label;
   setMore(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'escala') abrirEscala();
 }
+
+// ---------- Escala (dados reais do MyGestavia, via servidor gestavia-proxy) ----------
+const PROXY = 'https://gestavia-proxy.vercel.app/api';
+const TOKEN_KEY = 'gv_token';
+const esc = {
+  login: document.getElementById('escLogin'),
+  conteudo: document.getElementById('escConteudo'),
+  erro: document.getElementById('escLoginErro'),
+  entrar: document.getElementById('escEntrar'),
+  dataTxt: document.getElementById('escDataTxt'),
+  hoje: document.getElementById('escHoje'),
+  anterior: document.getElementById('escAnterior'),
+  seguinte: document.getElementById('escSeguinte'),
+  resumo: document.getElementById('escResumo'),
+  linhas: document.getElementById('escLinhas'),
+  wrap: document.querySelector('.esc-tabela-wrap'),
+};
+let escAtual = null;   // última resposta do MyGestavia
+let escPedido = 0;     // ignora respostas antigas se o utilizador mudar de dia depressa
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function dataPorExtenso(iso) {
+  const txt = new Date(iso + 'T12:00:00').toLocaleDateString('pt-PT', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  });
+  return txt.replace(/(^|\s)(\p{L})/gu, (m, sp, l) => sp + l.toUpperCase());
+}
+
+function mostrarLogin(msg = '') {
+  esc.conteudo.hidden = true;
+  esc.login.hidden = false;
+  esc.erro.textContent = msg;
+}
+
+function abrirEscala() {
+  if (!localStorage.getItem(TOKEN_KEY)) return mostrarLogin();
+  if (!escAtual) carregarEscala();
+}
+
+async function carregarEscala(data) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) return mostrarLogin();
+  const pedido = ++escPedido;
+  esc.login.hidden = true;
+  esc.conteudo.hidden = false;
+  esc.wrap.classList.add('a-carregar');
+  if (!escAtual) esc.linhas.innerHTML = '<tr><td colspan="3" class="esc-vazio">A carregar escala…</td></tr>';
+
+  try {
+    const res = await fetch(`${PROXY}/escala${data ? `?data=${data}` : ''}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (pedido !== escPedido) return;
+    if (res.status === 401) {
+      localStorage.removeItem(TOKEN_KEY);
+      escAtual = null;
+      return mostrarLogin('A sessão expirou. Entra outra vez.');
+    }
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Erro ao carregar a escala');
+    escAtual = json;
+    desenharEscala(json);
+  } catch (e) {
+    if (pedido !== escPedido) return;
+    esc.resumo.textContent = '';
+    esc.linhas.innerHTML = `<tr><td colspan="3" class="esc-vazio">${escapeHtml(e.message || 'Sem ligação')}. Tenta outra vez.</td></tr>`;
+  } finally {
+    if (pedido === escPedido) esc.wrap.classList.remove('a-carregar');
+  }
+}
+
+function desenharEscala(d) {
+  const turnos = Array.isArray(d.turnos) ? d.turnos : [];
+  esc.dataTxt.textContent = dataPorExtenso(d.data);
+  esc.hoje.hidden = d.data === d.hoje;
+  esc.anterior.disabled = !d.anterior;
+  esc.seguinte.disabled = !d.seguinte;
+
+  // O meu turno e o colega que partilha o mesmo autocarro (só autocarros reais).
+  const eu = turnos.find(t => t.eu);
+  const busReal = t => t && !t.suporte && /^\d+$/.test(String(t.busId || ''));
+  const parceiros = busReal(eu) ? turnos.filter(t => t !== eu && busReal(t) && t.busId === eu.busId) : [];
+
+  if (!eu) {
+    esc.resumo.innerHTML = 'Não estás na escala deste dia <span style="color:var(--muted)">(folga ou férias)</span>.';
+  } else {
+    const comQuem = parceiros.length
+      ? ` · com <strong>${parceiros.map(p => escapeHtml(p.motorista)).join(', ')}</strong> (${parceiros.map(p => escapeHtml(p.horarioFull || p.horario)).join(', ')})`
+      : '';
+    esc.resumo.innerHTML = `O teu turno: <strong>${escapeHtml(eu.horarioFull || eu.horario)}</strong> · BUS <strong>${escapeHtml(eu.busId)}</strong>${comQuem}`;
+  }
+
+  if (!turnos.length) {
+    esc.linhas.innerHTML = '<tr><td colspan="3" class="esc-vazio">Sem escala publicada para este dia.</td></tr>';
+    return;
+  }
+
+  let grupo = -1, horaAnterior = null;
+  esc.linhas.innerHTML = turnos.map(t => {
+    if (t.horario !== horaAnterior) { grupo++; horaAnterior = t.horario; }
+    const classes = [grupo % 2 ? 'alt' : ''];
+    if (t === eu) classes.push('esc-eu');
+    else if (parceiros.includes(t)) classes.push('esc-par');
+    const cor = t.classeCor ? ` style="background:${escapeHtml(t.classeCor)}"` : '';
+    const nome = t.chefe
+      ? `<span class="esc-chefe"><span class="esc-estrela">★</span>${escapeHtml(t.motorista)}</span>`
+      : escapeHtml(t.motorista);
+    return `<tr class="${classes.join(' ').trim()}">
+      <td class="esc-hora">${escapeHtml(t.horario)}</td>
+      <td class="esc-bus-cell"><span class="esc-bus"${cor}>${escapeHtml(t.busId)}</span></td>
+      <td class="esc-nome">${nome}</td>
+    </tr>`;
+  }).join('');
+
+  const minha = esc.linhas.querySelector('.esc-eu');
+  if (minha) minha.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+esc.login.addEventListener('submit', async e => {
+  e.preventDefault();
+  esc.erro.textContent = '';
+  esc.entrar.disabled = true;
+  esc.entrar.textContent = 'A entrar…';
+  try {
+    const res = await fetch(`${PROXY}/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: document.getElementById('escEmail').value.trim(),
+        password: document.getElementById('escPass').value,
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.token) throw new Error(json.error || 'Login falhou');
+    localStorage.setItem(TOKEN_KEY, json.token);
+    document.getElementById('escPass').value = '';
+    escAtual = null;
+    carregarEscala();
+  } catch (err) {
+    esc.erro.textContent = err.message || 'Sem ligação. Tenta outra vez.';
+  } finally {
+    esc.entrar.disabled = false;
+    esc.entrar.textContent = 'Entrar';
+  }
+});
+esc.anterior.addEventListener('click', () => escAtual?.anterior && carregarEscala(escAtual.anterior));
+esc.seguinte.addEventListener('click', () => escAtual?.seguinte && carregarEscala(escAtual.seguinte));
+esc.hoje.addEventListener('click', () => carregarEscala());
+document.getElementById('escSair').addEventListener('click', () => {
+  localStorage.removeItem(TOKEN_KEY);
+  escAtual = null;
+  esc.linhas.innerHTML = '';
+  esc.resumo.textContent = '';
+  mostrarLogin();
+});
 
 navItems.forEach(btn => btn.addEventListener('click', () => {
   if (btn === moreBtn) setMore(!moreSheet.classList.contains('open'));
